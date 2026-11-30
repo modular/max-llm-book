@@ -25,10 +25,9 @@ in the Modular handbook first.
 ## Setup
 
 MAX runs on a GPU if it finds one, otherwise on the CPU. Every call below
-asks for `float32` numbers. MAX requires `float32` on a CPU, since it runs
-`bfloat16` weights only on GPUs; on a GPU, `float32` keeps the results
-comparable with the rest of the book. The first run downloads the
-model (about 270 MB) and compiles it, which takes a minute; later runs reuse
+asks for `float32` numbers, which keeps the results comparable with the
+rest of the book on either device. The first run downloads the model
+(about 270 MB) and compiles it, which takes a minute; later runs reuse
 both caches.
 
 ```python

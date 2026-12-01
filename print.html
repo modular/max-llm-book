@@ -402,10 +402,9 @@ use. The rest of the book rebuilds it from scratch.</p>
 in the Modular handbook first.</p>
 <h2 id="setup"><a class="header" href="#setup">Setup</a></h2>
 <p>MAX runs on a GPU if it finds one, otherwise on the CPU. Every call below
-asks for <code>float32</code> numbers. MAX requires <code>float32</code> on a CPU, since it runs
-<code>bfloat16</code> weights only on GPUs; on a GPU, <code>float32</code> keeps the results
-comparable with the rest of the book. The first run downloads the
-model (about 270 MB) and compiles it, which takes a minute; later runs reuse
+asks for <code>float32</code> numbers, which keeps the results comparable with the
+rest of the book on either device. The first run downloads the model
+(about 270 MB) and compiles it, which takes a minute; later runs reuse
 both caches.</p>
 <pre><code class="language-python">import logging
 import time

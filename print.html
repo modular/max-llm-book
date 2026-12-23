@@ -10352,7 +10352,7 @@ from max.pipelines.lib.role_contracts import DecoderInputs, DecoderOutputs
 from max.pipelines.lib.utils import parse_state_dict_from_weights
 from max.pipelines.modeling.types import PipelineTask
 from max.tensor import Tensor
-from transformers import AutoConfig
+from transformers import PreTrainedConfig
 
 from minillm.config import LlamaConfig
 from minillm.layers import MLP, rope_cos_sin
@@ -10388,7 +10388,7 @@ class MinillmArchConfig(
 
     @classmethod
     def calculate_max_seq_len(
-        cls, huggingface_config: AutoConfig, model_config: MAXModelConfig
+        cls, huggingface_config: PreTrainedConfig, model_config: MAXModelConfig
     ) -&gt; int:
         return upper_bounded_default(
             upper_bound=huggingface_config.max_position_embeddings,
@@ -10396,7 +10396,7 @@ class MinillmArchConfig(
         )
 
 
-def llama_config(hf: AutoConfig) -&gt; LlamaConfig:
+def llama_config(hf: PreTrainedConfig) -&gt; LlamaConfig:
     """Returns the checkpoint's sizes as a ``LlamaConfig``."""
     return LlamaConfig(
         **{
